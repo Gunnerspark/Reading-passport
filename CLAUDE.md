@@ -75,6 +75,10 @@ Two modes, controlled by the CONFIG block at the top of the script:
   items are added, streak awards dedupe by month+days, "given" prizes stay given. Added
   2026-11-15 after the free Supabase project auto-paused (~a week idle) and phones went
   offline. The 15s background pull never merges.
+- **Keep-alive.** `.github/workflows/supabase-keepalive.yml` reads the `hannah` row
+  every 3 days so the free project doesn't auto-pause (it paused again 2026-11-30).
+  Read-only. A failed run emails the repo owner. GitHub turns off scheduled workflows
+  after 60 days with no repo activity; re-enable it from the Actions tab if that happens.
 
 The anon key is public in the repo. Fine for this — no sensitive data — but don't
 reuse that Supabase project for anything else.
