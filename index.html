@@ -293,7 +293,10 @@ const CATALOG = [
 ];
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
-const today = () => new Date().toISOString().slice(0,10);
+/* Calendar day on this phone's clock. toISOString() is UTC, which made evening reading
+   (after 6 PM Central) land on tomorrow and broke streaks. */
+const dayStr = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today = () => dayStr(new Date());
 const mKey = d => d.slice(0,7);
 const thisMonth = () => mKey(today());
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -350,7 +353,7 @@ function curStreak(){
   const d = monthDays(), c = new Date();
   if(!d.has(today())) c.setDate(c.getDate()-1);
   let n=0;
-  for(;;){ const k=c.toISOString().slice(0,10); if(mKey(k)!==thisMonth()||!d.has(k)) break; n++; c.setDate(c.getDate()-1); }
+  for(;;){ const k=dayStr(c); if(mKey(k)!==thisMonth()||!d.has(k)) break; n++; c.setDate(c.getDate()-1); }
   return n;
 }
 function bestStreak(){
@@ -905,7 +908,7 @@ function streakHTML(){
 function kidView(){
   const {bal}=balance();
   const cutoff=new Date(); cutoff.setDate(cutoff.getDate()-6);
-  const ck=cutoff.toISOString().slice(0,10);
+  const ck=dayStr(cutoff);
   const wk=S.log.filter(e=>e.date>=ck);
   const wp=wk.reduce((s,e)=>s+e.pages,0), wm=wk.reduce((s,e)=>s+e.minutes,0);
   const reading=S.books.filter(b=>S.reading.includes(b.id));
